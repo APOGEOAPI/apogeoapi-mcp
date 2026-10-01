@@ -1,7 +1,7 @@
 {
   "name": "@apogeoapi/mcp",
-  "version": "1.0.2",
-  "description": "MCP server for ApogeoAPI \u2014 geographic data, live exchange rates & IP geolocation",
+  "version": "1.1.0",
+  "description": "MCP server for ApogeoAPI — geographic data, live exchange rates & IP geolocation",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -11,6 +11,7 @@
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
+    "test": "npm run build && node test/e2e.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "engines": {
@@ -20,13 +21,13 @@
     "access": "public"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "zod": "^3.22.0"
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "typescript": "^5.3.0",
     "@types/node": "^20.0.0",
-    "tsx": "^4.0.0"
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
   },
   "files": [
     "dist"
