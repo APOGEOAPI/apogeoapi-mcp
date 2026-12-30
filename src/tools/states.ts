@@ -7,7 +7,7 @@ export function registerStateTools(server: McpServer) {
     'get_states',
     {
       title: 'Get states',
-      description: 'Get all states/provinces for a country, with the numeric IDs that get_cities needs. Available on every plan, including Free.',
+      description: 'Get all states/provinces for a country, with the numeric IDs that get_cities needs. Available on every plan.',
       inputSchema: {
         country_code: z.string().min(2).max(3).describe('ISO2 or ISO3 country code'),
         page: z.number().int().positive().optional(),

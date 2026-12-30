@@ -7,7 +7,7 @@ export function registerSearchTools(server: McpServer) {
     'global_search',
     {
       title: 'Global search',
-      description: 'Search across countries, states and cities in a single query and return the best matches of every type. Matching is accent-sensitive, so use the local spelling with its accents (e.g. "Córdoba", not "Cordoba"). Requires the Basic plan or above; new accounts get it free for 14 days. On the Free plan, use search_countries.',
+      description: 'Search across countries, states and cities in a single query and return the best matches of every type. Matching ignores accents and case. Included in every paid plan and in the 30-day free trial.',
       inputSchema: {
         q: z.string().min(1).describe('Search term in its local spelling (e.g. "Buenos Aires", "La Pampa", "Córdoba", "São Paulo")'),
         limit: z.number().int().min(1).max(20).optional().describe('Max results (default: 10)'),

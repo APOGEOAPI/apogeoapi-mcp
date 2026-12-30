@@ -10,7 +10,7 @@ This server exposes ApogeoAPI's REST endpoints as tools that AI assistants can c
 
 | Tool | Description | Plan required |
 |------|-------------|---------------|
-| `get_country` | Full country data by ISO2/ISO3 code — name, capital, region, population, currency, timezones, phone code (plus the live USD rate on Basic+) | Every plan |
+| `get_country` | Full country data by ISO2/ISO3 code — name, capital, region, population, currency, timezones, phone code (plus the live USD rate) | Every plan |
 | `list_countries` | Paginated list of all 250+ countries | Every plan |
 | `search_countries` | Search countries by partial name | Every plan |
 | `get_states` | All states/provinces for a country | Every plan |

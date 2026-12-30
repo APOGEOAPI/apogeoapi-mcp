@@ -32,7 +32,7 @@
       "environmentVariables": [
         {
           "name": "APOGEOAPI_KEY",
-          "description": "API key from https://app.apogeoapi.com \u2014 free: 1,000 req/mo",
+          "description": "API key from https://app.apogeoapi.com \u2014 30-day free trial, then from $9/month",
           "required": true
         }
       ]

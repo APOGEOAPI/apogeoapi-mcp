@@ -7,7 +7,7 @@ export function registerCurrencyTools(server: McpServer) {
     'get_currency_rate',
     {
       title: 'Get currency rate',
-      description: "Get the live USD exchange rate for a country's currency, refreshed every 4 hours. Requires the Basic plan or above; new accounts get it free for 14 days.",
+      description: "Get the live USD exchange rate for a country's currency, refreshed every 4 hours. Included in every paid plan and in the 30-day free trial.",
       inputSchema: {
         country_code: z.string().min(2).max(3).describe('ISO2 or ISO3 country code (e.g. AR, BR, JP)'),
       },

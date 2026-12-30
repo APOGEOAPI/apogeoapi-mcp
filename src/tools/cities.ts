@@ -7,7 +7,7 @@ export function registerCityTools(server: McpServer) {
     'get_cities',
     {
       title: 'Get cities',
-      description: 'Get all cities for a state/province by state ID (from get_states). Requires the Basic plan or above; new accounts get it free for 14 days.',
+      description: 'Get all cities for a state/province by state ID (from get_states). Included in every paid plan and in the 30-day free trial.',
       inputSchema: {
         state_id: z.number().int().positive().describe('Numeric state ID (from get_states response)'),
         page: z.number().int().positive().optional(),

@@ -25,7 +25,7 @@ export function seg(value: string | number): string {
 // What the assistant should tell the user, instead of a bare status code.
 const HINTS: Record<number, string> = {
   401: 'The API key is missing or invalid. Check APOGEOAPI_KEY.',
-  403: 'This endpoint is not included in the current plan. Countries and states are free; cities, global search, exchange rates and IP geolocation need the Basic plan or above (new accounts get them free for 14 days). Plans: https://apogeoapi.com/pricing',
+  403: 'This endpoint is not included in the current plan. Cities, global search, exchange rates and IP geolocation are included in every paid plan and in the 30-day free trial. Plans: https://apogeoapi.com/pricing',
   429: 'Rate limit or monthly quota reached for this plan. Wait and retry, or upgrade at https://apogeoapi.com/pricing',
 };
 

@@ -2,7 +2,7 @@
 // lists the tools and calls each one against the live API. Not published (files: ["dist"]).
 // Run from the repo root: APOGEOAPI_KEY=... npm test
 if (!process.env.APOGEOAPI_KEY) {
-  console.error('Set APOGEOAPI_KEY to a key with access to every tool (Basic+ or in its 14-day trial).');
+  console.error('Set APOGEOAPI_KEY to a key with access to every tool (Basic+ or in its 30-day free trial).');
   process.exit(1);
 }
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -38,8 +38,8 @@ for (const t of tools) {
   check(`${t.name}: no "Starter" claim`, !/Starter/.test(t.description), t.description);
 }
 const desc = Object.fromEntries(tools.map((t) => [t.name, t.description]));
-check('get_states says Free', /Free/.test(desc.get_states));
-for (const n of ['get_cities', 'get_currency_rate', 'geolocate_ip', 'global_search']) check(`${n} says Basic + 14 days`, /Basic plan/.test(desc[n]) && /14 days/.test(desc[n]));
+check('get_states says every plan', /every plan/.test(desc.get_states));
+for (const n of ['get_cities', 'get_currency_rate', 'geolocate_ip', 'global_search']) check(`${n} says paid + 30 days`, /every paid plan/.test(desc[n]) && /30-day free trial/.test(desc[n]));
 
 console.log('\nlive calls');
 const call = (name, args) => client.callTool({ name, arguments: args });
@@ -75,7 +75,7 @@ check('geolocate_ip IPv6', !r.isError && /US/.test(text(r)), text(r).slice(0, 20
 
 r = await call('global_search', { q: 'Córdoba', limit: 3 });
 check('global_search Córdoba', !r.isError && /Córdoba/.test(text(r)), text(r).slice(0, 200));
-check('global_search tells the model to keep accents', /accent-sensitive/.test(desc.global_search));
+check('global_search says accents are ignored', /ignores accents/.test(desc.global_search));
 
 console.log('\npath safety');
 r = await call('geolocate_ip', { address: '../../countries/AR' });
